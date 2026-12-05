@@ -93,3 +93,25 @@ h2:first-child { margin-top:0; }
 .preview { position:relative; }
 .skeleton { position:absolute; inset:70px 16px 16px; border-radius:20px; background:linear-gradient(90deg,var(--line),transparent,var(--line)); background-size:200% 100%; animation:shimmer 1.2s linear infinite; }
 @keyframes pop { from { opacity:0; transform:scale(.9); } }
+/* SiteLink theme */
+:root { --bg:#0c0f16; --card:#131824; --line:#252d40; --input:#0f1420; --accent:#4f6ef7; --accent2:#8ea2ff; --muted:#98a2b8; }
+:root[data-theme="light"] { --bg:#f5f7fb; --card:#fff; --line:#e1e6f0; --input:#fff; --muted:#5b6478; }
+html,body { touch-action:pan-x pan-y; }
+body { background:var(--bg); -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; font-family:Inter,system-ui,sans-serif; }
+input,textarea { -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
+* { -webkit-tap-highlight-color:transparent; }
+button:focus:not(:focus-visible),summary:focus:not(:focus-visible) { outline:none; }
+header { gap:8px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+.logo { width:40px; height:40px; border-radius:10px; }
+.brand { margin-right:auto; min-width:0; } .brand small { display:block; font-size:11px; color:var(--muted); }
+header .brand h1 { margin:0; font-size:19px; line-height:1.2; background:none; color:var(--text); animation:none; }
+header .btn { width:40px; min-height:40px; padding:0; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:500; font-size:14px; border-radius:10px; }
+.btn.primary,.tabs i,.bar button[aria-current] { background:var(--accent); }
+.install { margin-bottom:14px; }
+.card { padding:18px; border-radius:16px; backdrop-filter:none; }
+h2 { font-size:15px; font-weight:650; letter-spacing:-.01em; }
+.tabs,.field input,.field select,.field textarea,.row { border-radius:10px; }
+.bar { border-radius:18px; background:var(--card); }
+.bar button { gap:4px; border-radius:12px; color:var(--muted); } .bar svg { width:18px; height:18px; }
+summary { list-style:none; cursor:pointer; } summary::-webkit-details-marker { display:none; }

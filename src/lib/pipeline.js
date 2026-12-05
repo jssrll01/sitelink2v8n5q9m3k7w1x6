@@ -75,7 +75,7 @@ function assemble(x, body, css, js, t, policy = '') {
 function validate(html, js) {
   const doc = new DOMParser().parseFromString(html, 'text/html')
   if (!doc.querySelector('main.sl')) throw new Error('Page content is missing')
-  if (!doc.querySelector('footer.mark')?.textContent.includes('Made with sitelink')) throw new Error('Watermark is missing')
+  if (!doc.querySelector('footer.mark')?.textContent.includes('Made with SiteLink')) throw new Error('Watermark is missing')
   for (const el of doc.querySelectorAll('*')) {
     for (const a of el.attributes) {
       if (a.name.startsWith('on') || /^\s*javascript:/i.test(a.value)) throw new Error('Unsafe attribute: ' + a.name)

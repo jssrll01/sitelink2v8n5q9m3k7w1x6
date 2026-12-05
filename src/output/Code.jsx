@@ -61,12 +61,12 @@ export default function Code({ result }) {
       ))}
       <h2>HTML code</h2>
       <p className="muted" aria-live="polite">
-        {result.busy ? 'Building…' : `Unprocessed ${kb(result.before)} → output ${kb(result.after)} in ${lines.length} lines`}
+        {result.busy ? 'Building…' : `Unprocessed ${kb(result.before)}, output ${kb(result.after)} in ${lines.length} lines`}
       </p>
       {result.error && <p className="error" role="alert">{result.error}</p>}
       <div className="actions">
         <input className="search" aria-label="Search code" placeholder="Search code" value={query} onChange={e => { setQuery(e.target.value); setAt(0) }} />
-        <Button disabled={!hits.length} onClick={() => setAt(at + 1)}>{query ? `${hits.length} lines ↓` : 'Next'}</Button>
+        <Button disabled={!hits.length} onClick={() => setAt(at + 1)}>{query ? `${hits.length} matches` : 'Next'}</Button>
         <Button onClick={() => setWrap(!wrap)}>{wrap ? 'No wrap' : 'Wrap'}</Button>
         <Button disabled={result.busy || !!result.error} onClick={copy}>{note || 'Copy'}</Button>
       </div>

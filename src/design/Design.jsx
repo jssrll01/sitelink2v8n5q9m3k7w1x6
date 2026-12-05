@@ -2,11 +2,13 @@ import { useStore } from '../store/store.jsx'
 import { Field, Select, Button } from '../components/ui.jsx'
 import * as o from '../lib/options.js'
 import { httpsUrl } from '../lib/url.js'
+import { FaXmark, FaPlus, FaBriefcase } from 'react-icons/fa6'
+import { proLook } from './pro.js'
 
 const opts = list => list.map(v => [v, v.charAt(0).toUpperCase() + v.slice(1)])
 
 export default function Design() {
-  const { state, set, patch } = useStore()
+  const { state, set, patch, replace } = useStore()
   const { background: b, style: s, anim: a } = state
   const select = (group, data, key, label, list) => <Select label={label} value={data[key]} options={opts(list)} onChange={v => patch(group, { [key]: v })} />
   const slide = (group, data, key, label, min, max, step = 1) => <Field label={label + ': ' + data[key]} type="range" min={min} max={max} step={step} value={data[key]} onChange={v => patch(group, { [key]: Number(v) })} />
@@ -14,6 +16,7 @@ export default function Design() {
   const stop = (i, part) => patch('background', { stops: b.stops.map((x, n) => n === i ? { ...x, ...part } : x) })
   return (
     <div className="card">
+      <Button className="primary wide" onClick={() => replace(proLook(state))}><FaBriefcase /> Apply professional look</Button>
       <h2>Layout</h2>
       <div className="picker">
         {o.layouts.map(([id, name]) => (
@@ -28,10 +31,10 @@ export default function Design() {
         <div className="stop" key={i}>
           <input type="color" aria-label={'Color ' + (i + 1)} value={x.color} onChange={e => stop(i, { color: e.target.value })} />
           <input type="range" aria-label={'Position ' + (i + 1)} min="0" max="100" value={x.pos} onChange={e => stop(i, { pos: Number(e.target.value) })} />
-          <Button disabled={b.stops.length <= 2} aria-label="Remove color" onClick={() => patch('background', { stops: b.stops.filter((_, n) => n !== i) })}>✕</Button>
+          <Button disabled={b.stops.length <= 2} aria-label="Remove color" onClick={() => patch('background', { stops: b.stops.filter((_, n) => n !== i) })}><FaXmark /></Button>
         </div>
       ))}
-      <Button disabled={b.stops.length >= 6} onClick={() => patch('background', { stops: [...b.stops, { color: '#ff5ca8', pos: 100 }] })}>+ Color</Button>
+      <Button disabled={b.stops.length >= 6} onClick={() => patch('background', { stops: [...b.stops, { color: '#ff5ca8', pos: 100 }] })}><FaPlus /> Color</Button>
       {['image', 'video'].includes(b.type) && <Field label="Direct https link" type="url" value={b.url} error={b.url && !httpsUrl(b.url) ? 'Use an https link' : ''} onChange={url => patch('background', { url })} />}
       {slide('background', b, 'angle', 'Angle', 0, 360)}
       {slide('background', b, 'blur', 'Blur', 0, 30)}
@@ -48,6 +51,7 @@ export default function Design() {
       {slide('style', s, 'shadow', 'Shadow', 0, 30)}
       {slide('style', s, 'spacing', 'Spacing', 4, 32)}
       {select('style', s, 'align', 'Alignment', o.aligns)}
+      {select('style', s, 'social', 'Social button style', o.socialStyles)}
       <h2>Animations</h2>
       {select('anim', a, 'entrance', 'Entrance', o.entrances)}
       {select('anim', a, 'text', 'Name effect', o.textAnims)}

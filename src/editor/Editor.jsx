@@ -90,13 +90,13 @@ function Links() {
   const { state, set } = useStore()
   return (
     <ItemList items={state.links} onChange={v => set('links', v)} addLabel="Add link"
-      create={() => ({ title: '', url: '', description: '', icon: '🔗', thumb: '', highlight: 'none' })}
+      create={() => ({ title: '', url: '', description: '', thumb: '', highlight: 'none' })}
       title={l => l.title || 'Untitled link'}>
       {(l, edit) => <>
         <Field label="Title" value={l.title} onChange={title => edit({ title })} />
         <Field label="URL" type="url" value={l.url} error={urlError(l.url)} onChange={url => edit({ url })} />
         <Field label="Description" value={l.description} onChange={description => edit({ description })} />
-        <Field label="Icon or emoji" value={l.icon} onChange={icon => edit({ icon })} />
+        
         <Field label="Thumbnail URL" type="url" value={l.thumb} error={httpsError(l.thumb)} onChange={thumb => edit({ thumb })} />
         <Select label="Highlight" value={l.highlight} onChange={highlight => edit({ highlight })}
           options={[['none', 'None'], ['pulse', 'Pulse'], ['shine', 'Shine'], ['glow', 'Glow'], ['trace', 'Border trace']]} />

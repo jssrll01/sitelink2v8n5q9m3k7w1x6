@@ -7,9 +7,9 @@ export const defaults = {
   toggles: {},
   profile: { name: '', username: '', headline: '', bio: '', pronouns: '', occupation: '', company: '', location: '', address: '' },
   photo: { url: '', shape: 'circle', size: 112, border: 3, glow: false, ring: false },
-  background: { type: 'animated', stops: [{ color: '#171238', pos: 0 }, { color: '#4b2a8f', pos: 50 }, { color: '#0b4f6c', pos: 100 }], angle: 135, url: '', blur: 0, overlay: '#000000', opacity: 20, speed: 1 },
-  style: { font: 'modern', text: '#ffffff', accent: '#7c5cff', shape: 'rounded', fill: 'glass', radius: 16, shadow: 12, spacing: 12, align: 'center' },
-  anim: { entrance: 'slide', text: 'shimmer', button: 'lift', speed: 1 },
+  background: { type: 'linear', stops: [{ color: '#171238', pos: 0 }, { color: '#4b2a8f', pos: 50 }, { color: '#0b4f6c', pos: 100 }], angle: 135, url: '', blur: 0, overlay: '#000000', opacity: 20, speed: 1 },
+  style: { social: 'brand', font: 'modern', text: '#ffffff', accent: '#7c5cff', shape: 'rounded', fill: 'glass', radius: 16, shadow: 12, spacing: 12, align: 'center' },
+  anim: { entrance: 'fade', text: 'none', button: 'lift', speed: 1 },
   info: [], socials: [], links: [], blocks: []
 }
 

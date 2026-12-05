@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useStore } from '../store/store.jsx'
 import { Button, Field, Switch } from '../components/ui.jsx'
 import Modal from './Modal.jsx'
+import { FaShuffle, FaXmark } from 'react-icons/fa6'
 import { palettes, templates, paint, parseProject, contrast } from './data.js'
 import { defaults } from '../store/defaults.js'
 import { httpsUrl, safeUrl } from '../lib/url.js'
@@ -51,7 +52,7 @@ export default function Tools() {
 
   return (
     <div className="card">
-      {note && <p className="toast" role="status" onClick={() => setNote('')}>{note} ✕</p>}
+      {note && <p className="toast" role="status" onClick={() => setNote('')}>{note} <FaXmark /></p>}
       <h2>Templates</h2>
       <div className="actions">
         {templates.map(([n, layout, type, fill, font]) => <Button key={n} onClick={() => replace({ ...state, layout, background: { ...state.background, type }, style: { ...state.style, fill, font } })}>{n}</Button>)}
@@ -63,7 +64,7 @@ export default function Tools() {
           const any = list => list[Math.floor(Math.random() * list.length)]
           const t = any(templates)
           replace(paint({ ...state, layout: t[1], background: { ...state.background, type: t[2] } }, any(palettes)))
-        }}>🎲 Random</Button>
+        }}><FaShuffle /> Random</Button>
       </div>
       <h2>Page extras</h2>
       {extra('title', 'SEO title')}{extra('description', 'SEO description')}{extra('image', 'Social preview image (https)')}

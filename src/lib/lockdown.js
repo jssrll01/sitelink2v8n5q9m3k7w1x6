@@ -1,0 +1,7 @@
+const stop = e => e.preventDefault()
+const field = el => el.closest?.('input,textarea')
+document.addEventListener('contextmenu', e => { if (!field(e.target)) stop(e) })
+document.addEventListener('selectstart', e => { const el = e.target.nodeType === 1 ? e.target : e.target.parentElement; if (el && !field(el)) stop(e) })
+document.addEventListener('gesturestart', stop, { passive: false })
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) stop(e) }, { passive: false })
+document.addEventListener('wheel', e => { if (e.ctrlKey) stop(e) }, { passive: false })

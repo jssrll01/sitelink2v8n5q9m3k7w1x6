@@ -1,3 +1,4 @@
+import { FaDownload } from 'react-icons/fa6'
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useStore } from '../store/store.jsx'
@@ -29,7 +30,7 @@ export default function Output({ fixed }) {
     <div>
       <div className="actions">
         {!fixed && ['preview', 'code'].map(t => <Button key={t} className={t === tab ? 'primary' : ''} onClick={() => setOwn(t)}>{t === 'code' ? 'Code' : 'Preview'}</Button>)}
-        <Button className="primary" disabled={busy} onClick={save}>{busy ? 'Exporting…' : '⬇ Export HTML'}</Button>
+        <Button className="primary" disabled={busy} onClick={save}><FaDownload /> {busy ? 'Exporting…' : 'Export HTML'}</Button>
       </div>
       {(error || result.error) && <p className="error" role="alert">{error || result.error}</p>}
       <AnimatePresence mode="wait" initial={false}>
